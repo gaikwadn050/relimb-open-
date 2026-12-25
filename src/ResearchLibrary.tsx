@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { Dataset, Evidence } from './types';
 
 type ReadingResource = {title:string; category:string; source:string; access:string; description:string; url:string};
 const readingResources: ReadingResource[] = [
@@ -115,25 +116,29 @@ const readingResources: ReadingResource[] = [
     "url": "https://en.wikipedia.org/wiki/Limb_development"
   }
 ];
-const categories = ['All categories', ...new Set(readingResources.map(item=>item.category))];
-
-export function ResearchLibrary() {
+export function ResearchLibrary({datasets=[],evidence=[]}:{datasets?:Dataset[];evidence?:Evidence[]}) {
   const [query,setQuery] = useState('');
   const [category,setCategory] = useState('All categories');
-  const matches = useMemo(() => readingResources.filter(item =>
+  const records = useMemo<ReadingResource[]>(()=>[
+    ...readingResources,
+    ...datasets.map(item=>({title:item.id.startsWith('HCA-')?'Human embryonic limb atlas ('+item.id+')':item.id,category:'Dataset records',source:item.species,access:'Research metadata review pending; source-specific reuse terms apply',description:item.context+' · '+item.role+' · Limitation: '+item.limitation,url:item.url})),
+    ...evidence.map(item=>({title:item.title,category:'Evidence summaries',source:item.source+' · '+item.year+' · '+item.species,access:'Independent ReLimb review pending; check the original publication',description:item.finding+' · Limitation: '+item.limitation,url:item.url}))
+  ],[datasets,evidence]);
+  const categories=useMemo(()=>['All categories',...new Set(records.map(item=>item.category))],[records]);
+  const matches = useMemo(() => records.filter(item =>
     (category==='All categories'||item.category===category) &&
     [item.title,item.category,item.source,item.description,item.access].join(' ').toLowerCase().includes(query.trim().toLowerCase())
-  ), [query,category]);
+  ), [query,category,records]);
   return <section className="inner-page" aria-labelledby="library-heading">
     <div className="section-label">OPEN LEARNING · SOURCE DIRECTORY</div>
     <h1 id="library-heading">Research library</h1>
-    <p className="section-lead">Start learning about limb development and regeneration through textbooks, published research, public datasets and documentation. This curated starter collection links directly to original publishers and repositories.</p>
+    <p className="section-lead">Start learning about limb development and regeneration through textbooks, published research, public datasets and documentation. Search across the curated reading collection, dataset records and evidence summaries. Sources may appear in multiple categories when they serve different purposes.</p>
     <div className="filters">
       <label>Search the library<input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Title, source, or topic…"/></label>
       <label>Resource category<select value={category} onChange={event=>setCategory(event.target.value)}>{categories.map(value=><option key={value}>{value}</option>)}</select></label>
     </div>
-    <div className="result-line"><span role="status" aria-live="polite">{matches.length} of {readingResources.length} resources</span><button className="link-button" onClick={()=>{setQuery('');setCategory('All categories');}}>Clear filters</button></div>
-    <div className="resources">{matches.map(item=><article key={item.url} className="resource-card">
+    <div className="result-line"><span role="status" aria-live="polite">{matches.length} of {records.length} records</span><button className="link-button" onClick={()=>{setQuery('');setCategory('All categories');}}>Clear filters</button></div>
+    <div className="resources">{matches.map(item=><article key={item.category+item.title+item.url} className="resource-card">
       <div className="resource-top"><span className="kicker">{item.source}</span><span className="tag">{item.category}</span></div>
       <h3>{item.title}</h3><p>{item.description}</p>
       <div className="limitation"><strong>Access</strong><p>{item.access}</p></div>
