@@ -126,7 +126,7 @@ export function App() {
         <div className="section-label">OUR STORY · OUR VISION</div><h1>About ReLimb Open</h1>
         <p className="section-lead">ReLimb Open is an independent, open-science initiative bringing software engineering, developmental biology and people with limb differences together to better understand how limbs form and regenerate.</p>
         <section className="section" aria-labelledby="founder-heading">
-          <div className="section-heading"><div><div className="section-label">FOUNDER</div><h2 id="founder-heading">Nilesh Gaikwad</h2></div><External href="https://github.com/gaikwadn050" className="text-link">GitHub profile</External></div>
+          <div className="section-heading"><div><div className="section-label">FOUNDER</div><h2 id="founder-heading">Nilesh Gaikwad</h2></div><div style={{display:'flex',flexWrap:'wrap',gap:16}}><External href="https://www.linkedin.com/in/nilesh-gaikwad-1874503b3?utm_source=share_via&utm_content=profile&utm_medium=member_android" className="text-link">LinkedIn profile</External><External href="https://github.com/gaikwadn050" className="text-link">GitHub profile</External></div></div>
           <p className="section-lead"><strong>Founder of ReLimb Open · Software engineer · India</strong></p>
           <p className="section-lead" style={{marginTop:12}}>Nilesh is a software engineer with experience building accessible web applications and a passion for technology-led innovation. He started ReLimb Open to connect engineering with scientific research and make knowledge about limb development and regeneration more transparent, accessible and useful to the global community.</p>
         </section>
