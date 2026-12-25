@@ -134,6 +134,11 @@ export function App() {
           <p className="section-lead"><strong>Founder of ReLimb Open · Software engineer · India</strong></p>
           <p className="section-lead" style={{marginTop:12}}>Nilesh is a software engineer with experience building accessible web applications and a passion for technology-led innovation. He started ReLimb Open to connect engineering with scientific research and make knowledge about limb development and regeneration more transparent, accessible and useful to the global community.</p>
         </section>
+        <section className="section" aria-labelledby="origin-heading">
+          <div className="section-heading"><div><div className="section-label">HOW IT STARTED</div><h2 id="origin-heading">One animal, one question.</h2></div></div>
+          <p className="section-lead">The idea for ReLimb Open began when Nilesh learned about the axolotl, a salamander with the remarkable ability to regenerate lost limbs. That discovery sparked a simple question: what can we learn from nature about how limbs develop and regenerate?</p>
+          <p className="section-lead" style={{marginTop:12}}>As a software engineer curious about biology, he began building a small website to bring together reliable research and accessible learning resources. ReLimb Open is the starting point of that journey: an invitation to learn from scientists and build useful tools together, without claiming to have solved the underlying science.</p>
+        </section>
         <section className="section" aria-labelledby="vision-heading">
           <div className="section-heading"><div><div className="section-label">OUR LONG-TERM VISION</div><h2 id="vision-heading">Make progress together.</h2></div></div>
           <p className="section-lead">Our ambition is to build a global, open research community where biologists, clinicians, engineers, bioinformaticians and people with limb differences can collaborate on reproducible questions about limb development and regeneration.</p>
