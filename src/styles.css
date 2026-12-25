@@ -55,3 +55,15 @@ footer{background:#e8e9df;padding:23px 0;border-top:1px solid #d1d9cb;margin-top
 @media(max-width:1040px){.shell{width:calc(100% - 56px)}.hero{gap:32px}.header-inner{gap:18px}nav{gap:18px}.roadmap{grid-template-columns:repeat(2,1fr)}.resources{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.shell{width:calc(100% - 32px)}.header-inner{padding-top:12px;gap:5px 16px;min-height:0;flex-wrap:wrap}.brand{font-size:1.08rem;order:0}.github-link{order:1;padding:6px 12px}.header-inner nav{order:2;width:100%;justify-content:space-between;gap:12px}.nav-link{font-size:.88rem;padding:13px 0}.hero{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding:36px 0 24px}.hero h1{font-size:clamp(3.5rem,12vw,5rem);margin-bottom:20px}.hero-lead{font-size:1rem}.hero-panel{padding:25px;min-height:0}.hero-panel h2{font-size:2.25rem}.hero-actions{margin-top:22px}.section{padding:34px 0}.section-heading{align-items:flex-start;flex-direction:column;gap:9px}.section-label{font-size:.7rem}.roadmap,.resources,.filters{grid-template-columns:1fr}.resource-card,.milestone{padding:19px}.inner-page{padding:36px 0 44px}.inner-page h1{font-size:3rem}.contribute-panel{align-items:flex-start;flex-direction:column}.footer-inner{align-items:flex-start;flex-direction:column;gap:10px}.research-notice{padding:13px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Accessibility and responsive refinements. Full WCAG conformance requires manual review. */
+textarea:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{
+  outline:3px solid #ad5913;outline-offset:4px;
+}
+button,.primary,.secondary,.link-button,.github-link{min-height:44px}
+.nav-link{display:inline-flex;align-items:center;min-height:44px}
+.resource-card h3,.inner-page h1,.section-heading h2{overflow-wrap:anywhere}
+.resource-card>.text-link{display:inline-flex;align-items:center;gap:4px;min-height:44px}
+textarea{font:inherit}
+#start-here{scroll-margin-top:16px}
+@media(max-width:700px){.header-inner nav{justify-content:flex-start;column-gap:16px;row-gap:0}.nav-link{padding-block:11px}}
