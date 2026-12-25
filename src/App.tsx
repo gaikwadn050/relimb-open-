@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Dataset, Evidence, Research } from './types';
 import { ResearchLibrary } from './ResearchLibrary';
 import { SubmitResearch } from './SubmitResearch';
+import { alternativeSourceFor } from './sourceLinks';
 import bundledDatasets from '../data/datasets.json';
 import bundledEvidence from '../data/evidence.json';
 import bundledProject from '../data/project.json';
@@ -25,11 +26,15 @@ function DatasetCard({item}: {item:Dataset}) {
   </article>;
 }
 function EvidenceCard({item}: {item:Evidence}) {
+  const alternative=alternativeSourceFor(item.url);
   return <article className="resource-card">
     <div className="resource-top"><span className="kicker">{item.species} · {item.year}</span><span className="tag">{item.level}</span></div>
     <h3>{item.title}</h3><p>{item.finding}</p><p className="muted">Independent ReLimb review: pending</p>
     <div className="limitation"><strong>Limitation</strong><p>{item.limitation}</p></div>
-    <External href={item.url} className="text-link">{item.source}</External>
+    <div style={{display:'flex',flexDirection:'column',gap:8,marginTop:'auto'}}>
+      <External href={item.url} className="text-link">{item.source}<span className="sr-only"> — {item.title}</span></External>
+      {alternative&&<External href={alternative.url} className="text-link">{alternative.label}<span className="sr-only"> — {item.title}</span></External>}
+    </div>
   </article>;
 }
 function useResearch() {
