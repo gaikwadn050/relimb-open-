@@ -24,7 +24,8 @@ try {
   const page = await context.newPage();
   await page.goto(base+'/#library');
   await page.waitForFunction(()=>window.location.pathname==='/library');
-  await page.goto(base+'/#overview');
+  await page.goto(base+'/',{waitUntil:'networkidle'});
+  await page.getByRole('link',{name:'Skip to content',exact:true}).waitFor({state:'attached'});
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Skip to content','First tab should focus skip link');
   await page.keyboard.press('Enter');
