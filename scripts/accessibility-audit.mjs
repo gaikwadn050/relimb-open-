@@ -12,7 +12,7 @@ try {
     const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
     const page = await context.newPage();
     for (const route of ['overview','datasets','evidence','library','about','contribute']) {
-      await page.goto(base+'/#'+route,{waitUntil:'networkidle'});
+      await page.goto(base+(route==='overview'?'/':'/'+route),{waitUntil:'networkidle'});
       await page.locator('main h1').waitFor();
       const axe = await new AxeBuilder({page}).withTags(tags).analyze();
       const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
@@ -22,6 +22,8 @@ try {
   }
   const context = await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
   const page = await context.newPage();
+  await page.goto(base+'/#library');
+  await page.waitForFunction(()=>window.location.pathname==='/library');
   await page.goto(base+'/#overview');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Skip to content','First tab should focus skip link');
