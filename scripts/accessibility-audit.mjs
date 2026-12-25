@@ -9,7 +9,8 @@ const results = [];
 const browser = await chromium.launch({headless:true});
 try {
   for (const width of [1280,320]) {
-    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    const context = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+    const page = await context.newPage();
     for (const route of ['overview','datasets','evidence','library','about','contribute']) {
       await page.goto(base+'/#'+route,{waitUntil:'networkidle'});
       await page.locator('main h1').waitFor();
@@ -17,9 +18,10 @@ try {
       const overflow = await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
       results.push({route,width,overflow,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,failureSummary:n.failureSummary}))}))});
     }
-    await page.close();
+    await context.close();
   }
-  const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const context = await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  const page = await context.newPage();
   await page.goto(base+'/#overview');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Skip to content','First tab should focus skip link');
@@ -43,7 +45,7 @@ try {
   await page.waitForFunction(()=>document.activeElement?.id==='research-draft');
   const draftAudit=await new AxeBuilder({page}).withTags(tags).analyze();
   results.push({route:'contribute-draft',width:390,overflow:await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),violations:draftAudit.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,helpUrl:v.helpUrl,nodes:v.nodes.map(n=>({target:n.target,failureSummary:n.failureSummary}))}))});
-  await page.close();
+  await context.close();
 } finally {
   await browser.close();
   await writeFile('accessibility-results.json',JSON.stringify(results,null,2));
