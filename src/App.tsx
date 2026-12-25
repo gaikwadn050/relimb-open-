@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Dataset, Evidence, Research } from './types';
 import { ResearchLibrary } from './ResearchLibrary';
+import { SubmitResearch } from './SubmitResearch';
 import bundledDatasets from '../data/datasets.json';
 import bundledEvidence from '../data/evidence.json';
 import bundledProject from '../data/project.json';
@@ -154,6 +155,7 @@ export function App() {
             ['Community & communicators','Help explain findings, translate summaries and identify outcomes that matter.']
           ].map(([title,body])=><article className="resource-card" key={title}><h3>{title}</h3><p>{body}</p><External href={repo+'/issues'} className="text-link">Browse open issues</External></article>)}
         </div>
+        <SubmitResearch repo={repo}/>
         <div className="contribute-panel"><div><h2>Make your first contribution</h2><p>Choose an issue, discuss an evidence-based change, then submit a pull request. Do not post private medical records or request treatments.</p></div><External href={repo+'/blob/main/CONTRIBUTING.md'} className="primary">Contribution guide</External></div>
       </section>}
     </main>
