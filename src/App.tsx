@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Dataset, Evidence, Research } from './types';
+import { ResearchLibrary } from './ResearchLibrary';
 import bundledDatasets from '../data/datasets.json';
 import bundledEvidence from '../data/evidence.json';
 import bundledProject from '../data/project.json';
 
 const snapshot: Research = {project: bundledProject, datasets: bundledDatasets, evidence: bundledEvidence};
 const repo = bundledProject.repository;
-const tabs = ['Overview', 'Datasets', 'Evidence', 'About', 'Contribute'] as const;
+const tabs = ['Overview', 'Datasets', 'Evidence', 'Library', 'About', 'Contribute'] as const;
 type Page = typeof tabs[number];
 const hashFor = (tab: Page) => '#' + tab.toLowerCase();
 function readPage(): Page { return tabs.find(tab => hashFor(tab) === window.location.hash) || 'Overview'; }
@@ -62,7 +63,8 @@ export function App() {
     window.addEventListener('popstate',onHash);
     return () => {window.removeEventListener('hashchange',onHash);window.removeEventListener('popstate',onHash);};
   },[]);
-  const navigate = (next:Page) => {setPage(next);setQuery('');setSpecies('All species');setLevel('All evidence');if (window.location.hash !== hashFor(next)) window.history.pushState(null,'',hashFor(next));window.scrollTo({top:0,behavior:'auto'});};
+  const navigate = (next:Page) => {setPage(next);setQuery('');setSpecies('All species');setLevel('All evidence');if (window.location.hash !== hashFor(next)) window.history.pushState(null,'',hashFor(next));window.scrollTo({top:0,behavior:'auto'});window.requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));};
+  useEffect(()=>{document.title=page==='Overview'?'ReLimb Open — Research for limb regeneration':page+' | ReLimb Open';},[page]);
   const datasetSpecies = useMemo(() => ['All species',...new Set(datasets.map(item=>item.species))], [datasets]);
   const evidenceLevels = useMemo(() => ['All evidence',...new Set(evidence.map(item=>item.level))], [evidence]);
   const match = (item:object) => Object.values(item).join(' ').toLowerCase().includes(query.trim().toLowerCase());
@@ -84,7 +86,7 @@ export function App() {
             <div className="section-label"><span className="status-dot"/>Open science · v{project.version}</div>
             <h1>Understand how<br/>limbs <em>grow.</em></h1>
             <p className="hero-lead">An open research community exploring limb development and regeneration through comparative biology, reproducible data and software.</p>
-            <div className="hero-actions"><button className="primary" onClick={()=>navigate('Datasets')}>Explore datasets <span aria-hidden="true">→</span></button><button className="secondary" onClick={()=>navigate('Contribute')}>Join the project</button></div>
+            <div className="hero-actions"><button className="primary" onClick={()=>navigate('Datasets')}>Explore datasets <span aria-hidden="true">→</span></button><button className="secondary" onClick={()=>navigate('Library')}>Research library</button><button className="secondary" onClick={()=>navigate('Contribute')}>Join the project</button></div>
           </div>
           <aside className="hero-panel" aria-label="Research summary">
             <p className="panel-label">THE WORK IN PROGRESS</p>
@@ -122,6 +124,7 @@ export function App() {
         <div className="resources">{matchingEvidence.map(item=><EvidenceCard key={item.id} item={item}/>)}</div>
         {!matchingEvidence.length&&<div className="empty"><h2>No matching evidence</h2><p>Try a different search or clear the filters.</p></div>}
       </section>}
+      {page==='Library'&&<ResearchLibrary/>}
       {page==='About'&&<section className="inner-page">
         <div className="section-label">OUR STORY · OUR VISION</div><h1>About ReLimb Open</h1>
         <p className="section-lead">ReLimb Open is an independent, open-science initiative bringing software engineering, developmental biology and people with limb differences together to better understand how limbs form and regenerate.</p>
