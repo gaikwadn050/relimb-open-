@@ -11,8 +11,20 @@ const snapshot: Research = {project: bundledProject, datasets: bundledDatasets, 
 const repo = bundledProject.repository;
 const tabs = ['Overview', 'Datasets', 'Evidence', 'Library', 'About', 'Contribute'] as const;
 type Page = typeof tabs[number];
+const pathFor = (tab: Page) => tab==='Overview'?'/':'/'+tab.toLowerCase();
 const hashFor = (tab: Page) => '#' + tab.toLowerCase();
-function readPage(): Page { return tabs.find(tab => hashFor(tab) === window.location.hash) || 'Overview'; }
+const origin='https://relimb-open.vercel.app';
+const metadata: Record<Page,{title:string;description:string}> = {
+  Overview:{title:'ReLimb Open | Limb Regeneration Research & Open Science',description:'Explore axolotl limb regeneration, human limb development, scientific papers and public datasets with ReLimb Open, an independent open-science initiative.'},
+  Datasets:{title:'Limb Regeneration Datasets | ReLimb Open',description:'Explore public axolotl regeneration and human developmental limb datasets, source records and research limitations.'},
+  Evidence:{title:'Limb Regeneration Scientific Evidence | ReLimb Open',description:'Read source-linked summaries of scientific literature about limb regeneration, developmental biology and study limitations.'},
+  Library:{title:'Research Library: Limb Regeneration & Development | ReLimb Open',description:'Discover open textbooks, scientific papers, public datasets and learning resources about limb development, axolotls and regeneration.'},
+  About:{title:'About ReLimb Open | Founder & Open Science Vision',description:'Learn about Nilesh Gaikwad and the independent open-science initiative inspired by the axolotl and limb regeneration.'},
+  Contribute:{title:'Contribute to Open Limb Regeneration Research | ReLimb Open',description:'Suggest publications, datasets, corrections and research resources for review, or contribute accessible open-source software.'}
+};
+function readPage(): Page {
+  return tabs.find(tab=>hashFor(tab)===window.location.hash)||tabs.find(tab=>pathFor(tab)===(window.location.pathname.replace(/\/$/,'')||'/'))||'Overview';
+}
 function External({href,children,className}: {href:string;children:React.ReactNode;className?:string}) {
   return <a href={href} className={className} target="_blank" rel="noreferrer">{children}<span className="sr-only"> (opens in new tab)</span><span aria-hidden="true" className="external-arrow">↗</span></a>;
 }
@@ -69,8 +81,17 @@ export function App() {
     window.addEventListener('popstate',onHash);
     return () => {window.removeEventListener('hashchange',onHash);window.removeEventListener('popstate',onHash);};
   },[]);
-  const navigate = (next:Page) => {setPage(next);setQuery('');setSpecies('All species');setLevel('All evidence');if (window.location.hash !== hashFor(next)) window.history.pushState(null,'',hashFor(next));window.scrollTo({top:0,behavior:'auto'});window.requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));};
-  useEffect(()=>{document.title=page==='Overview'?'ReLimb Open — Research for limb regeneration':page+' | ReLimb Open';},[page]);
+  const navigate = (next:Page) => {setPage(next);setQuery('');setSpecies('All species');setLevel('All evidence');if (window.location.pathname !== pathFor(next)||window.location.hash) window.history.pushState(null,'',pathFor(next));window.scrollTo({top:0,behavior:'auto'});window.requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));};
+  useEffect(()=>{
+    const info=metadata[page], url=origin+pathFor(page);
+    if(tabs.some(tab=>hashFor(tab)===window.location.hash)) window.history.replaceState(null,'',pathFor(page));
+    document.title=info.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content',info.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href',url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content',info.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content',info.description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content',url);
+  },[page]);
   const datasetSpecies = useMemo(() => ['All species',...new Set(datasets.map(item=>item.species))], [datasets]);
   const evidenceLevels = useMemo(() => ['All evidence',...new Set(evidence.map(item=>item.level))], [evidence]);
   const match = (item:object) => Object.values(item).join(' ').toLowerCase().includes(query.trim().toLowerCase());
@@ -81,7 +102,7 @@ export function App() {
     <header className="header">
       <div className="shell header-inner">
         <button className="brand" onClick={()=>navigate('Overview')} aria-label="ReLimb Open home"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span>ReLimb<span className="open-word"> Open</span></span></button>
-        <nav aria-label="Main navigation" style={{flexWrap:'wrap'}}>{tabs.map(tab=><a key={tab} href={hashFor(tab)} className={page===tab?'nav-link active':'nav-link'} aria-current={page===tab?'page':undefined} onClick={e=>{e.preventDefault();navigate(tab);}}>{tab}</a>)}</nav>
+        <nav aria-label="Main navigation" style={{flexWrap:'wrap'}}>{tabs.map(tab=><a key={tab} href={pathFor(tab)} className={page===tab?'nav-link active':'nav-link'} aria-current={page===tab?'page':undefined} onClick={e=>{e.preventDefault();navigate(tab);}}>{tab}</a>)}</nav>
         <External href={repo} className="github-link">GitHub</External>
       </div>
     </header>
