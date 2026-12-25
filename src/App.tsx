@@ -27,7 +27,7 @@ function DatasetCard({item}: {item:Dataset}) {
 function EvidenceCard({item}: {item:Evidence}) {
   return <article className="resource-card">
     <div className="resource-top"><span className="kicker">{item.species} · {item.year}</span><span className="tag">{item.level}</span></div>
-    <h3>{item.title}</h3><p>{item.finding}</p>
+    <h3>{item.title}</h3><p>{item.finding}</p><p className="muted">Independent ReLimb review: pending</p>
     <div className="limitation"><strong>Limitation</strong><p>{item.limitation}</p></div>
     <External href={item.url} className="text-link">{item.source}</External>
   </article>;
@@ -87,20 +87,29 @@ export function App() {
             <div className="section-label"><span className="status-dot"/>Open science · v{project.version}</div>
             <h1>Understand how<br/>limbs <em>grow.</em></h1>
             <p className="hero-lead">An open research community exploring limb development and regeneration through comparative biology, reproducible data and software.</p>
-            <div className="hero-actions"><button className="primary" onClick={()=>navigate('Datasets')}>Explore datasets <span aria-hidden="true">→</span></button><button className="secondary" onClick={()=>navigate('Library')}>Research library</button><button className="secondary" onClick={()=>navigate('Contribute')}>Join the project</button></div>
+            <div className="hero-actions"><button className="primary" onClick={()=>{const target=document.getElementById('start-here');target?.scrollIntoView({block:'start'});target?.focus({preventScroll:true});}}>Start here <span aria-hidden="true">→</span></button><button className="secondary" onClick={()=>navigate('Library')}>Search research resources</button><button className="secondary" onClick={()=>navigate('Contribute')}>Join the project</button></div>
           </div>
           <aside className="hero-panel" aria-label="Research summary">
             <p className="panel-label">THE WORK IN PROGRESS</p>
             <h2>From evidence to<br/>better questions.</h2>
             <div className="research-metrics">
-              <div><strong>{datasets.length.toString().padStart(2,'0')}</strong><span>Public dataset records</span></div>
-              <div><strong>{evidence.length.toString().padStart(2,'0')}</strong><span>Literature summaries</span></div>
+              <div><strong>{datasets.length.toString().padStart(2,'0')}</strong><span>Public dataset references</span></div>
+              <div><strong>{evidence.length.toString().padStart(2,'0')}</strong><span>Published literature summaries</span></div>
             </div>
             <div className="panel-divider"/>
             <div className="panel-status"><span className="status-dot amber"/><div><strong>{project.analysisStatus}</strong><small>Next: metadata and cell-type review</small></div></div>
           </aside>
         </section>
         <div className="research-notice"><span aria-hidden="true" className="notice-icon">i</span><p><strong>Research, not treatment.</strong> This initiative does not offer a clinical trial, diagnosis, therapy, or a proven method for regrowing a human hand.</p></div>
+        <section id="start-here" tabIndex={-1} className="section" aria-labelledby="start-heading">
+          <div className="section-heading"><div><div className="section-label">START HERE · CHOOSE YOUR PATH</div><h2 id="start-heading">Find your starting point.</h2></div></div>
+          <p className="section-lead">Whether you are curious about regeneration, studying biology or already conducting research, there is a clear next step.</p>
+          <div className="resources">
+            <article className="resource-card"><span className="kicker">New to the topic · Learn</span><h3>Why can some animals regrow limbs?</h3><p>Start with the axolotl, basic concepts of limb development and accessible biology textbooks. Discover the sources behind the claims.</p><button className="secondary" onClick={()=>navigate('Library')}>Browse beginner reading</button></article>
+            <article className="resource-card"><span className="kicker">Students & scientists · Explore</span><h3>Study the data and published work.</h3><p>Explore public dataset references, research summaries and their limitations. Our candidate data is not yet independently analyzed.</p><button className="secondary" onClick={()=>navigate('Datasets')}>Explore datasets</button></article>
+            <article className="resource-card"><span className="kicker">Contributors · Build together</span><h3>Make a useful contribution.</h3><p>Suggest a source, identify a correction, review metadata or improve the portal. You do not need to be a scientist to help with documentation or software.</p><button className="secondary" onClick={()=>navigate('Contribute')}>Find a contribution task</button></article>
+          </div>
+        </section>
         <section className="section">
           <div className="section-heading"><div><div className="section-label">RESEARCH QUESTION · RQ-001</div><h2>Compare biological programs</h2></div><External href={repo+'/blob/main/research/RQ-001.md'} className="text-link">Read methodology</External></div>
           <p className="section-lead">{project.researchQuestion}</p>
@@ -125,7 +134,7 @@ export function App() {
         <div className="resources">{matchingEvidence.map(item=><EvidenceCard key={item.id} item={item}/>)}</div>
         {!matchingEvidence.length&&<div className="empty"><h2>No matching evidence</h2><p>Try a different search or clear the filters.</p></div>}
       </section>}
-      {page==='Library'&&<ResearchLibrary/>}
+      {page==='Library'&&<ResearchLibrary datasets={datasets} evidence={evidence}/>}
       {page==='About'&&<section className="inner-page">
         <div className="section-label">OUR STORY · OUR VISION</div><h1>About ReLimb Open</h1>
         <p className="section-lead">ReLimb Open is an independent, open-science initiative bringing software engineering, developmental biology and people with limb differences together to better understand how limbs form and regenerate.</p>
@@ -160,6 +169,11 @@ export function App() {
             ['Community & communicators','Help explain findings, translate summaries and identify outcomes that matter.']
           ].map(([title,body])=><article className="resource-card" key={title}><h3>{title}</h3><p>{body}</p><External href={repo+'/issues'} className="text-link">Browse open issues</External></article>)}
         </div>
+        <section className="section" aria-labelledby="tasks-heading"><div className="section-heading"><div><div className="section-label">SMALL TASKS · BIGGER PROGRESS</div><h2 id="tasks-heading">Ways to help today</h2></div></div><div className="resources">
+          <article className="resource-card"><span className="tag">Beginner-friendly</span><h3>Check a resource link</h3><p>Find a broken link, missing citation or outdated reading entry. Report the source and what needs changing.</p><External href={repo+'/issues/new?title='+encodeURIComponent('Resource correction: ')} className="text-link">Propose a correction</External></article>
+          <article className="resource-card"><span className="tag">Research expertise</span><h3>Review dataset metadata</h3><p>Check the original study, species, tissue, study stage, reuse terms and limitations. Flag uncertainties for expert review.</p><External href={repo+'/blob/main/research/RQ-001.md'} className="text-link">Read the research question</External></article>
+          <article className="resource-card"><span className="tag">Developer-friendly</span><h3>Improve accessibility</h3><p>Test navigation with a keyboard, screen reader or a narrow mobile screen. Report barriers and suggest clear fixes.</p><External href={repo+'/issues/new?title='+encodeURIComponent('Accessibility improvement: ')} className="text-link">Report an accessibility issue</External></article>
+        </div><p style={{marginTop:18}}><External href={repo+'/commits/main/'} className="text-link">View project change history</External></p></section>
         <SubmitResearch repo={repo}/>
         <div className="contribute-panel"><div><h2>Make your first contribution</h2><p>Choose an issue, discuss an evidence-based change, then submit a pull request. Do not post private medical records or request treatments.</p></div><External href={repo+'/blob/main/CONTRIBUTING.md'} className="primary">Contribution guide</External></div>
       </section>}
