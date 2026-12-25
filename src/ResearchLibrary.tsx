@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { Dataset, Evidence } from './types';
+import { alternativeSourceFor } from './sourceLinks';
 
 type ReadingResource = {title:string; category:string; source:string; access:string; description:string; url:string};
 const readingResources: ReadingResource[] = [
@@ -143,6 +144,7 @@ export function ResearchLibrary({datasets=[],evidence=[]}:{datasets?:Dataset[];e
       <h3>{item.title}</h3><p>{item.description}</p>
       <div className="limitation"><strong>Access</strong><p>{item.access}</p></div>
       <a className="text-link" href={item.url} target="_blank" rel="noreferrer">Open source <span className="sr-only">for {item.title} (opens in a new tab)</span><span aria-hidden="true" className="external-arrow">↗</span></a>
+      {alternativeSourceFor(item.url)&&<a className="text-link" href={alternativeSourceFor(item.url)?.url} target="_blank" rel="noreferrer">{alternativeSourceFor(item.url)?.label}<span className="sr-only"> for {item.title} (opens in a new tab)</span><span aria-hidden="true" className="external-arrow">↗</span></a>}
     </article>)}</div>
     {!matches.length&&<div className="empty"><h2>No matching resources</h2><p>Try another term or clear filters.</p></div>}
     <section className="section" aria-labelledby="library-policy"><div className="section-heading"><h2 id="library-policy">Access and reuse</h2></div><p className="section-lead">ReLimb links to resources instead of copying third-party publications or PDFs. Use original download options and check the license before redistributing material. Wikipedia is for orientation, not independent scientific evidence. All research should be checked against primary publications.</p></section>
