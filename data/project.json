@@ -1,0 +1,16 @@
+{
+  "name":"ReLimb Open",
+  "version":"0.2.0",
+  "phase":"Research infrastructure",
+  "researchQuestion":"Do axolotl regenerative connective-tissue states share reproducible gene-expression patterns with human developmental limb mesenchyme, beyond generic cell proliferation?",
+  "researchStatus":"Proposed",
+  "repository":"https://github.com/gaikwadn050/relimb-open-",
+  "analysisStatus":"Expression analysis not started",
+  "clinicalStatus":"No validated treatment or clinical trial",
+  "milestones":[
+    {"title":"Evidence and dataset registry","description":"Build a source-linked, reviewable knowledge base.","status":"Complete"},
+    {"title":"Metadata and cell-type review","description":"Check anatomy, cell stages, replicates and reuse terms.","status":"Next"},
+    {"title":"Comparative expression analysis","description":"Evaluate orthology, baselines and reproducibility.","status":"Planned"},
+    {"title":"Independent scientific review","description":"Publish methods, limitations and negative results.","status":"Planned"}
+  ]
+}

@@ -8,3 +8,7 @@ __pycache__/
 *.fastq*
 *.bam
 *.cram
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo

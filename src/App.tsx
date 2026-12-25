@@ -1,0 +1,138 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { Dataset, Evidence, Research } from './types';
+import bundledDatasets from '../data/datasets.json';
+import bundledEvidence from '../data/evidence.json';
+import bundledProject from '../data/project.json';
+
+const snapshot: Research = {project: bundledProject, datasets: bundledDatasets, evidence: bundledEvidence};
+const repo = bundledProject.repository;
+const tabs = ['Overview', 'Datasets', 'Evidence', 'Contribute'] as const;
+type Page = typeof tabs[number];
+const hashFor = (tab: Page) => '#' + tab.toLowerCase();
+function readPage(): Page { return tabs.find(tab => hashFor(tab) === window.location.hash) || 'Overview'; }
+function External({href,children,className}: {href:string;children:React.ReactNode;className?:string}) {
+  return <a href={href} className={className} target="_blank" rel="noreferrer">{children}<span className="sr-only"> (opens in new tab)</span><span aria-hidden="true" className="external-arrow">↗</span></a>;
+}
+function DatasetCard({item}: {item:Dataset}) {
+  return <article className="resource-card">
+    <div className="resource-top"><span className="kicker">{item.species}</span><span className="tag pending">Review pending</span></div>
+    <h3><External href={item.url}>{item.id.startsWith('HCA-') ? 'Human embryonic limb atlas' : item.id}</External></h3>
+    <p>{item.context}</p><p className="muted">Role: {item.role}</p>
+    <div className="limitation"><strong>Limitation</strong><p>{item.limitation}</p></div>
+    <External href={item.url} className="text-link">View source record</External>
+  </article>;
+}
+function EvidenceCard({item}: {item:Evidence}) {
+  return <article className="resource-card">
+    <div className="resource-top"><span className="kicker">{item.species} · {item.year}</span><span className="tag">{item.level}</span></div>
+    <h3>{item.title}</h3><p>{item.finding}</p>
+    <div className="limitation"><strong>Limitation</strong><p>{item.limitation}</p></div>
+    <External href={item.url} className="text-link">{item.source}</External>
+  </article>;
+}
+function useResearch() {
+  const [data,setData] = useState(snapshot);
+  const [state,setState] = useState<'loading'|'live'|'snapshot'>('loading');
+  useEffect(() => {
+    const ctrl = new AbortController();
+    let active = true;
+    const timer = window.setTimeout(() => ctrl.abort(), 6000);
+    fetch('/api/research', {signal:ctrl.signal})
+      .then(response => {if (!response.ok) throw Error('API unavailable'); return response.json();})
+      .then((value: Research) => {
+        if (!value.project?.version || !Array.isArray(value.datasets) || !Array.isArray(value.evidence)) throw Error('Invalid response');
+        if (active) {setData(value);setState('live');}
+      })
+      .catch(() => {if (active) setState('snapshot');})
+      .finally(() => window.clearTimeout(timer));
+    return () => {active = false;window.clearTimeout(timer);ctrl.abort();};
+  },[]);
+  return { data,state };
+}
+export function App() {
+  const [page,setPage] = useState<Page>(readPage);
+  const [query,setQuery] = useState('');
+  const [species,setSpecies] = useState('All species');
+  const [level,setLevel] = useState('All evidence');
+  const {data,state} = useResearch();
+  const {project,datasets,evidence} = data;
+  useEffect(() => {
+    const onHash = () => {setPage(readPage());setQuery('');setSpecies('All species');setLevel('All evidence');};
+    window.addEventListener('hashchange',onHash);
+    return () => window.removeEventListener('hashchange',onHash);
+  },[]);
+  const navigate = (next:Page) => {setPage(next);setQuery('');setSpecies('All species');setLevel('All evidence');window.location.hash=hashFor(next);window.scrollTo({top:0,behavior:'auto'});};
+  const datasetSpecies = useMemo(() => ['All species',...new Set(datasets.map(item=>item.species))], [datasets]);
+  const evidenceLevels = useMemo(() => ['All evidence',...new Set(evidence.map(item=>item.level))], [evidence]);
+  const match = (item:object) => Object.values(item).join(' ').toLowerCase().includes(query.trim().toLowerCase());
+  const matchingDatasets = datasets.filter(item => (species==='All species'||item.species===species)&&match(item));
+  const matchingEvidence = evidence.filter(item => (level==='All evidence'||item.level===level)&&match(item));
+  return <>
+    <a className="skip" href="#main-content" onClick={event=>{event.preventDefault();document.getElementById('main-content')?.focus();}}>Skip to content</a>
+    <header className="header">
+      <div className="shell header-inner">
+        <button className="brand" onClick={()=>navigate('Overview')} aria-label="ReLimb Open home"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span>ReLimb<span className="open-word"> Open</span></span></button>
+        <nav aria-label="Main navigation">{tabs.map(tab=><a key={tab} href={hashFor(tab)} className={page===tab?'nav-link active':'nav-link'} aria-current={page===tab?'page':undefined} onClick={e=>{e.preventDefault();navigate(tab);}}>{tab}</a>)}</nav>
+        <External href={repo} className="github-link">GitHub</External>
+      </div>
+    </header>
+    <main id="main-content" tabIndex={-1} className="shell main-content">
+      {page==='Overview'&&<>
+        <section className="hero">
+          <div className="hero-copy">
+            <div className="section-label"><span className="status-dot"/>Open science · v{project.version}</div>
+            <h1>Understand how<br/>limbs <em>grow.</em></h1>
+            <p className="hero-lead">An open research community exploring limb development and regeneration through comparative biology, reproducible data and software.</p>
+            <div className="hero-actions"><button className="primary" onClick={()=>navigate('Datasets')}>Explore datasets <span aria-hidden="true">→</span></button><button className="secondary" onClick={()=>navigate('Contribute')}>Join the project</button></div>
+          </div>
+          <aside className="hero-panel" aria-label="Research summary">
+            <p className="panel-label">THE WORK IN PROGRESS</p>
+            <h2>From evidence to<br/>better questions.</h2>
+            <div className="research-metrics">
+              <div><strong>{datasets.length.toString().padStart(2,'0')}</strong><span>Public dataset records</span></div>
+              <div><strong>{evidence.length.toString().padStart(2,'0')}</strong><span>Literature summaries</span></div>
+            </div>
+            <div className="panel-divider"/>
+            <div className="panel-status"><span className="status-dot amber"/><div><strong>{project.analysisStatus}</strong><small>Next: metadata and cell-type review</small></div></div>
+          </aside>
+        </section>
+        <div className="research-notice"><span aria-hidden="true" className="notice-icon">i</span><p><strong>Research, not treatment.</strong> This initiative does not offer a clinical trial, diagnosis, therapy, or a proven method for regrowing a human hand.</p></div>
+        <section className="section">
+          <div className="section-heading"><div><div className="section-label">RESEARCH QUESTION · RQ-001</div><h2>Compare biological programs</h2></div><External href={repo+'/blob/main/research/RQ-001.md'} className="text-link">Read methodology</External></div>
+          <p className="section-lead">{project.researchQuestion}</p>
+          <div className="roadmap">{project.milestones.map(item=><article className="milestone" key={item.title}><div className="milestone-top"><span className={'milestone-dot '+item.status.toLowerCase()} aria-hidden="true"/><span className="kicker">{item.status}</span></div><h3>{item.title}</h3><p>{item.description}</p></article>)}</div>
+        </section>
+        <section className="section">
+          <div className="section-heading"><div><div className="section-label">THE KNOWLEDGE BASE</div><h2>Research you can trace</h2></div><button className="link-button" onClick={()=>navigate('Evidence')}>See all evidence <span aria-hidden="true">→</span></button></div>
+          <div className="resources">{evidence.filter(item=>['E-003','E-005','E-006'].includes(item.id)).map(item=><EvidenceCard key={item.id} item={item}/>)}</div>
+        </section>
+      </>}
+      {page==='Datasets'&&<section className="inner-page">
+        <div className="section-label">OPEN DATA</div><h1>Dataset explorer</h1><p className="section-lead">Explore public candidate datasets and their limitations. Metadata review is pending; gene-expression matrices have not yet been analyzed.</p>
+        <div className="filters"><label>Search records<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Accession, species, topic…"/></label><label>Species<select value={species} onChange={e=>setSpecies(e.target.value)}>{datasetSpecies.map(s=><option key={s}>{s}</option>)}</select></label></div>
+        <div className="result-line" role="status">{matchingDatasets.length} of {datasets.length} dataset records <button className="link-button" onClick={()=>{setQuery('');setSpecies('All species');}}>Clear filters</button></div>
+        <div className="resources">{matchingDatasets.map(item=><DatasetCard key={item.id} item={item}/>)}</div>
+        {!matchingDatasets.length&&<div className="empty"><h2>No matching datasets</h2><p>Try a different search or clear the filters.</p></div>}
+      </section>}
+      {page==='Evidence'&&<section className="inner-page">
+        <div className="section-label">SOURCE-LINKED LITERATURE</div><h1>Evidence library</h1><p className="section-lead">Summaries of published work, including the organism, context and limitations. These are not independently peer-reviewed by ReLimb Open.</p>
+        <div className="filters"><label>Search evidence<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Gene, species, pathway…"/></label><label>Evidence type<select value={level} onChange={e=>setLevel(e.target.value)}>{evidenceLevels.map(l=><option key={l}>{l}</option>)}</select></label></div>
+        <div className="result-line" role="status">{matchingEvidence.length} of {evidence.length} evidence records <button className="link-button" onClick={()=>{setQuery('');setLevel('All evidence');}}>Clear filters</button></div>
+        <div className="resources">{matchingEvidence.map(item=><EvidenceCard key={item.id} item={item}/>)}</div>
+        {!matchingEvidence.length&&<div className="empty"><h2>No matching evidence</h2><p>Try a different search or clear the filters.</p></div>}
+      </section>}
+      {page==='Contribute'&&<section className="inner-page">
+        <div className="section-label">COMMUNITY</div><h1>Open science is a team effort.</h1><p className="section-lead">Bring your expertise to a small, reviewable research task. We welcome questions, corrections and negative results.</p>
+        <div className="resources">
+          {[
+            ['Researchers','Review primary literature, cell-type comparability and scientific limitations.'],
+            ['Engineers','Improve reproducible data pipelines, tests and accessible visualizations.'],
+            ['Community & communicators','Help explain findings, translate summaries and identify outcomes that matter.']
+          ].map(([title,body])=><article className="resource-card" key={title}><h3>{title}</h3><p>{body}</p><External href={repo+'/issues'} className="text-link">Browse open issues</External></article>)}
+        </div>
+        <div className="contribute-panel"><div><h2>Make your first contribution</h2><p>Choose an issue, discuss an evidence-based change, then submit a pull request. Do not post private medical records or request treatments.</p></div><External href={repo+'/blob/main/CONTRIBUTING.md'} className="primary">Contribution guide</External></div>
+      </section>}
+    </main>
+    <footer><div className="shell footer-inner"><div><strong>ReLimb Open</strong><p>Independent open research · MIT-licensed original materials</p></div><div className="api-state" role="status"><span className={'status-dot '+(state==='live'?'':'amber')}/>{state==='live'?'API connected':state==='loading'?'Connecting to research API':'Bundled data snapshot'}</div><span>v{project.version} · <External href={repo}>Source code</External></span></div></footer>
+  </>;
+}

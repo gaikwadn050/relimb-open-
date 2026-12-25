@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 — deployable research portal
+
+- React and TypeScript frontend with responsive navigation, dataset search and evidence filters.
+- Shared Node.js read-only API for local development and Vercel Functions.
+- Source-linked evidence records with visible limitations and data-snapshot fallback.
+- Vercel setup with no external secrets or database.
+- Type checking, production builds, API tests and existing metadata validation.
+
+No scientific expression analysis or treatment claim is introduced.
+
 ## 0.1.0 — initial open research starter
 
 - Mission, evidence map and candidate public datasets.

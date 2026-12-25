@@ -1,7 +1,7 @@
 # ReLimb Open
 **Open research for understanding human limb development and regeneration.**
 
-`v0.1.0 · Research only · Community contributions welcome`
+`v0.2.0 · Research only · Community contributions welcome`
 
 **Mission:** Bring researchers, engineers, clinicians and people with limb differences together to investigate the biology of limb formation and make reliable knowledge accessible to everyone.
 
@@ -9,7 +9,7 @@ This is an independent, early-stage, research-only initiative. No treatment, dia
 
 ## Start here
 
-- [Project homepage (static source)](docs/index.html)
+- [React research portal](src/App.tsx) · [Static documentation homepage](docs/index.html) · [Deployment guide](DEPLOYMENT.md)
 - [Research roadmap](research/ROADMAP.md)
 - [Knowledge base and evidence](research/EVIDENCE.md)
 - [Public dataset registry](data/datasets.json)
@@ -30,22 +30,43 @@ This is an independent, early-stage, research-only initiative. No treatment, dia
 
 Use GitHub issues to propose research questions or corrections. Use a pull request to add reviewed material. Volunteers need not disclose their own medical history.
 
-## Run the starter
+## Run the research portal
 
-Python 3.10+; standard library only. From the repository root:
+Requirements: Node.js 22 or 24 and Python 3.10+ for legacy audit checks.
 
 ```sh
+npm ci
+npm run dev
+```
+
+Open the URL printed by Vite. The development server provides the same read-only API handler used by Vercel. The responsive UI supports searchable dataset and evidence views, source links, research status and GitHub contribution links. It shows when it has fallen back to the bundled snapshot instead of a connected API.
+
+```sh
+npm run build
+npm test
 python scripts/audit_registry.py
 python -m unittest discover -s tests -v
 ```
 
-The script validates the source registry and generates a Markdown inventory in `research/registry-audit.md`. It does **not** download, process or compare biological expression matrices, infer treatments or claim discovery.
+Deploy the root of this repository on Vercel using the Vite framework preset. The checked-in `vercel.json` specifies `npm ci`, `npm run build`, and output directory `dist`. No secrets, database or environment variables are required for the initial read-only portal. See [deployment guide](DEPLOYMENT.md).
+
+## Public API
+
+- `GET /api/research` — project, datasets and evidence
+- `GET /api/research?resource=datasets&q=GSE106269` — dataset search
+- `GET /api/research?resource=evidence&q=HAND2` — evidence search
+- `GET /api/research?resource=project` — project status
+- `GET /api/research?resource=health` — health/version check
+
+The data is curated, static, source-linked metadata, not gene-expression results, an AI prediction model, clinical data or a treatment. No accounts, writes or personal data collection are supported.
 
 ## Status
 
 | Component | State |
 |---|---|
 | Source registry and validation | Implemented |
+| React portal and read-only API | Implemented |
+| Vercel deployment | Configuration ready; deployment not yet verified |
 | Cross-species metadata review | Proposed |
 | Gene expression analysis | Not yet performed |
 | Biological or clinical validation | Out of scope for this release |
