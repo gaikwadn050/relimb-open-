@@ -59,9 +59,10 @@ export function App() {
   useEffect(() => {
     const onHash = () => {setPage(readPage());setQuery('');setSpecies('All species');setLevel('All evidence');};
     window.addEventListener('hashchange',onHash);
-    return () => window.removeEventListener('hashchange',onHash);
+    window.addEventListener('popstate',onHash);
+    return () => {window.removeEventListener('hashchange',onHash);window.removeEventListener('popstate',onHash);};
   },[]);
-  const navigate = (next:Page) => {setPage(next);setQuery('');setSpecies('All species');setLevel('All evidence');window.location.hash=hashFor(next);window.scrollTo({top:0,behavior:'auto'});};
+  const navigate = (next:Page) => {setPage(next);setQuery('');setSpecies('All species');setLevel('All evidence');if (window.location.hash !== hashFor(next)) window.history.pushState(null,'',hashFor(next));window.scrollTo({top:0,behavior:'auto'});};
   const datasetSpecies = useMemo(() => ['All species',...new Set(datasets.map(item=>item.species))], [datasets]);
   const evidenceLevels = useMemo(() => ['All evidence',...new Set(evidence.map(item=>item.level))], [evidence]);
   const match = (item:object) => Object.values(item).join(' ').toLowerCase().includes(query.trim().toLowerCase());
