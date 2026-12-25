@@ -6,7 +6,7 @@ import bundledProject from '../data/project.json';
 
 const snapshot: Research = {project: bundledProject, datasets: bundledDatasets, evidence: bundledEvidence};
 const repo = bundledProject.repository;
-const tabs = ['Overview', 'Datasets', 'Evidence', 'Contribute'] as const;
+const tabs = ['Overview', 'Datasets', 'Evidence', 'About', 'Contribute'] as const;
 type Page = typeof tabs[number];
 const hashFor = (tab: Page) => '#' + tab.toLowerCase();
 function readPage(): Page { return tabs.find(tab => hashFor(tab) === window.location.hash) || 'Overview'; }
@@ -73,7 +73,7 @@ export function App() {
     <header className="header">
       <div className="shell header-inner">
         <button className="brand" onClick={()=>navigate('Overview')} aria-label="ReLimb Open home"><span className="brand-mark" aria-hidden="true"><i/><i/><i/></span><span>ReLimb<span className="open-word"> Open</span></span></button>
-        <nav aria-label="Main navigation">{tabs.map(tab=><a key={tab} href={hashFor(tab)} className={page===tab?'nav-link active':'nav-link'} aria-current={page===tab?'page':undefined} onClick={e=>{e.preventDefault();navigate(tab);}}>{tab}</a>)}</nav>
+        <nav aria-label="Main navigation" style={{flexWrap:'wrap'}}>{tabs.map(tab=><a key={tab} href={hashFor(tab)} className={page===tab?'nav-link active':'nav-link'} aria-current={page===tab?'page':undefined} onClick={e=>{e.preventDefault();navigate(tab);}}>{tab}</a>)}</nav>
         <External href={repo} className="github-link">GitHub</External>
       </div>
     </header>
@@ -121,6 +121,26 @@ export function App() {
         <div className="result-line" role="status">{matchingEvidence.length} of {evidence.length} evidence records <button className="link-button" onClick={()=>{setQuery('');setLevel('All evidence');}}>Clear filters</button></div>
         <div className="resources">{matchingEvidence.map(item=><EvidenceCard key={item.id} item={item}/>)}</div>
         {!matchingEvidence.length&&<div className="empty"><h2>No matching evidence</h2><p>Try a different search or clear the filters.</p></div>}
+      </section>}
+      {page==='About'&&<section className="inner-page">
+        <div className="section-label">OUR STORY · OUR VISION</div><h1>About ReLimb Open</h1>
+        <p className="section-lead">ReLimb Open is an independent, open-science initiative bringing software engineering, developmental biology and people with limb differences together to better understand how limbs form and regenerate.</p>
+        <section className="section" aria-labelledby="founder-heading">
+          <div className="section-heading"><div><div className="section-label">FOUNDER</div><h2 id="founder-heading">Nilesh Gaikwad</h2></div><External href="https://github.com/gaikwadn050" className="text-link">GitHub profile</External></div>
+          <p className="section-lead"><strong>Founder of ReLimb Open · Software engineer · India</strong></p>
+          <p className="section-lead" style={{marginTop:12}}>Nilesh is a software engineer with experience building accessible web applications and a passion for technology-led innovation. He started ReLimb Open to connect engineering with scientific research and make knowledge about limb development and regeneration more transparent, accessible and useful to the global community.</p>
+        </section>
+        <section className="section" aria-labelledby="vision-heading">
+          <div className="section-heading"><div><div className="section-label">OUR LONG-TERM VISION</div><h2 id="vision-heading">Make progress together.</h2></div></div>
+          <p className="section-lead">Our ambition is to build a global, open research community where biologists, clinicians, engineers, bioinformaticians and people with limb differences can collaborate on reproducible questions about limb development and regeneration.</p>
+          <div className="resources">
+            <article className="resource-card"><h3>Open knowledge</h3><p>Make published research and public datasets easier to discover, understand and evaluate, with sources and limitations visible.</p></article>
+            <article className="resource-card"><h3>Reproducible science</h3><p>Share methods, software, uncertainty and negative results so qualified researchers can independently evaluate the work.</p></article>
+            <article className="resource-card"><h3>Global collaboration</h3><p>Invite researchers, developers and people with lived experience to contribute their perspectives and expertise, across borders and disciplines.</p></article>
+          </div>
+        </section>
+        <div className="research-notice"><span aria-hidden="true" className="notice-icon">i</span><p><strong>Evidence before promises.</strong> ReLimb Open is a research initiative, not a clinical service, treatment, or proven method for regrowing human limbs. Scientific and clinical validation remain essential.</p></div>
+        <div className="contribute-panel"><div><h2>Be part of the journey</h2><p>Help us turn curiosity into transparent, responsible research. Review the evidence, improve the software or propose a question for expert review.</p></div><button className="primary" onClick={()=>navigate('Contribute')}>Explore contributions <span aria-hidden="true">→</span></button></div>
       </section>}
       {page==='Contribute'&&<section className="inner-page">
         <div className="section-label">COMMUNITY</div><h1>Open science is a team effort.</h1><p className="section-lead">Bring your expertise to a small, reviewable research task. We welcome questions, corrections and negative results.</p>
