@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ReLimb Open is an independent open research initiative exploring human limb development and regeneration.">
+<title>ReLimb Open — Open research for limb regeneration</title>
+<style>
+:root{color-scheme:light;--ink:#132d37;--paper:#f6f7f3;--brand:#005d56;--muted:#415c62;--line:#d2dfdb;--white:#fff;--soft:#e6f0ea}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:100%/1.6 system-ui,-apple-system,sans-serif}a{color:var(--brand);text-decoration-thickness:.09em;text-underline-offset:.17em}a:focus-visible,button:focus-visible{outline:3px solid #9d3800;outline-offset:4px}h1,h2,h3,p{margin:0 0 1rem}h1,h2,h3{line-height:1.12;letter-spacing:-.025em}h1{font-size:clamp(2.8rem,8vw,6.6rem);max-width:11ch}h2{font-size:clamp(2rem,4vw,3rem)}h3{font-size:1.18rem}nav,.wrap{max-width:1120px;margin:auto;padding:0 1.5rem}nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.2rem;padding-bottom:1.2rem}.brand{font-size:1.15rem;font-weight:800;color:var(--ink);text-decoration:none}.links{display:flex;gap:1.25rem;flex-wrap:wrap}.hero{background:var(--ink);color:var(--white);padding:5rem 0 4.5rem}.hero-grid{display:grid;grid-template-columns:1.5fr .8fr;align-items:center;gap:3rem}.hero p{color:#d6e4e3;font-size:1.2rem;max-width:55ch}.hero a{color:white}.eyebrow{font-size:.82rem!important;font-weight:800;text-transform:uppercase;letter-spacing:.13em;margin-bottom:1.6rem}.button{display:inline-block;padding:.8rem 1.2rem;border-radius:6px;background:#c9f0d9;color:#103b34!important;font-weight:750;text-decoration:none;margin:.5rem .6rem .5rem 0}.button:hover{background:white}.status{border-left:3px solid #8fd4b1;padding-left:1.2rem}.status h2{font-size:1.5rem}.status p{font-size:1rem}.section{padding:4.5rem 0;border-bottom:1px solid var(--line)}.lead{font-size:1.15rem;max-width:70ch;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.7rem}.tile{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:1.5rem}.tile p{color:var(--muted);font-size:1rem}.list{display:grid;gap:1rem;margin-top:1.5rem}.entry{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:1.2rem 1.5rem;display:grid;grid-template-columns:1.2fr 1fr;gap:1rem}.small{font-size:.9rem;color:var(--muted)}.entry p{margin:0}.foot{padding:2.5rem 0;background:var(--soft)}.skip{position:absolute;left:.8rem;top:-5rem;padding:.6rem;background:white;z-index:5}.skip:focus{top:.8rem}@media(max-width:720px){.hero-grid,.grid,.entry{grid-template-columns:1fr}.hero{padding:3.2rem 0}.section{padding:3rem 0}.links{gap:.8rem}.status{margin-top:.6rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header><nav aria-label="Main navigation"><a href="#" class="brand">ReLimb Open</a><div class="links"><a href="#research">Research</a><a href="#data">Datasets</a><a href="#contribute">Contribute</a></div></nav></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid"><div>
+<p class="eyebrow">An independent open research initiative</p>
+<h1>Understand how limbs grow.</h1>
+<p>Connecting developmental biology, AI and open science to investigate human limb regeneration, one reproducible research question at a time.</p>
+<a class="button" href="#research">Explore the research</a>
+<a href="#contribute">Join the collaboration</a>
+</div><aside class="status" aria-label="Project status"><h2>What we know now</h2><p>Axolotls regenerate entire limbs. Humans have limited regenerative capabilities. The mechanisms are under investigation, and a whole human hand cannot currently be regrown through a treatment established by this project.</p><p><strong>Release 0.1:</strong> evidence and dataset registry. No clinical treatment, trial or validated regeneration technology.</p></aside></div></section>
+<section id="research" class="section"><div class="wrap"><h2>Our first research question</h2><p class="lead">Do the connective tissues of regenerating axolotl limbs share reproducible cell states with developing human limbs, beyond signals of ordinary cell proliferation?</p>
+<div class="grid">
+<article class="tile"><h3>01 · Compare</h3><p>Review public gene-expression datasets, cell-type labels and gene orthology across species.</p></article>
+<article class="tile"><h3>02 · Evaluate</h3><p>Test whether observed similarities survive suitable baselines, independent datasets and analytical choices.</p></article>
+<article class="tile"><h3>03 · Share</h3><p>Publish source-linked methods, uncertainty, negative findings and corrections for expert scrutiny.</p></article>
+</div>
+<p style="margin-top:1.5rem">Evidence: <a href="https://doi.org/10.1038/s41586-023-06806-x">Human embryonic limb atlas</a> · <a href="https://doi.org/10.1038/s41586-025-09036-5">Axolotl positional memory</a> · <a href="https://doi.org/10.1038/s41467-023-41944-w">Multi-species comparison</a>.</p>
+</div></section>
+<section id="data" class="section"><div class="wrap"><h2>Public research datasets</h2><p class="lead">These source records are registered for metadata review. Their expression matrices have not yet been analyzed by ReLimb Open.</p>
+<div class="list">
+<article class="entry"><div><h3><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106269">GSE106269</a></h3><p>Axolotl connective-tissue regeneration</p></div><p class="small">Candidate discovery dataset. Cross-study annotations and biological replication need review.</p></article>
+<article class="entry"><div><h3><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121737">GSE121737</a></h3><p>Axolotl single-cell limb profiles</p></div><p class="small">Candidate replication dataset. Cell-type labels and stage alignment need review.</p></article>
+<article class="entry"><div><h3><a href="https://explore.data.humancellatlas.org/projects/b176d756-62d8-4933-83a4-8b026380262f">Human embryonic limb atlas</a></h3><p>Human developmental cell states</p></div><p class="small">Developmental reference; primarily embryonic hindlimb, not adult forearm.</p></article>
+<article class="entry"><div><h3><a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE243225">GSE243225</a></h3><p>Axolotl spatial transcriptomics</p></div><p class="small">Spatial context. Overlapping samples must not be counted as independent validation.</p></article>
+</div></div></section>
+<section id="contribute" class="section"><div class="wrap"><h2>Science is a team effort.</h2><p class="lead">You don't need to be a biologist to contribute. Bring your skills and a willingness to learn.</p>
+<div class="grid"><article class="tile"><h3>Researchers</h3><p>Review claims, compare models and design reproducible computational analyses.</p></article><article class="tile"><h3>Engineers</h3><p>Develop accessible tools, data validation and reliable research software.</p></article><article class="tile"><h3>Community</h3><p>Help define meaningful outcomes and write clear explanations, without disclosing personal medical details.</p></article></div>
+<p style="margin-top:1.5rem">Visit the project's repository to participate once publication and access have been verified: <a href="https://github.com/gaikwadn050/relimb-open-">ReLimb Open on GitHub</a>.</p>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap"><strong>ReLimb Open</strong><p class="small">Independent educational and computational research. No medical advice, treatment service or human experimentation. We respect individual choices about disability and limb restoration. External datasets and publications retain their own terms.</p></div></footer>
+</body></html>

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "GSE106269",
+    "species": "Ambystoma mexicanum",
+    "context": "Axolotl limb regeneration; connective-tissue reprogramming",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106269",
+    "role": "discovery candidate",
+    "status": "metadata review pending",
+    "limitation": "Cross-study gene annotation and biological replicates require review."
+  },
+  {
+    "id": "GSE121737",
+    "species": "Ambystoma mexicanum",
+    "context": "Single-cell profiles of homeostatic and regenerating axolotl limbs",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121737",
+    "role": "replication candidate",
+    "status": "metadata review pending",
+    "limitation": "Cell-type labels and stages must be harmonized; independence must be verified."
+  },
+  {
+    "id": "HCA-b176d756-62d8-4933-83a4-8b026380262f",
+    "species": "Homo sapiens",
+    "context": "Human embryonic limb development, mainly hindlimb",
+    "url": "https://explore.data.humancellatlas.org/projects/b176d756-62d8-4933-83a4-8b026380262f",
+    "role": "developmental reference candidate",
+    "status": "metadata review pending",
+    "limitation": "Embryonic hindlimb is not adult forearm; donor and access terms require review."
+  },
+  {
+    "id": "GSE243225",
+    "species": "Ambystoma mexicanum",
+    "context": "Spatial transcriptomics in comparative limb atlas",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE243225",
+    "role": "spatial context candidate",
+    "status": "metadata review pending",
+    "limitation": "Do not count overlapping samples or reused datasets as independent validation."
+  }
+]

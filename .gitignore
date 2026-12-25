@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.h5ad
+*.h5
+*.mtx
+*.fastq*
+*.bam
+*.cram
